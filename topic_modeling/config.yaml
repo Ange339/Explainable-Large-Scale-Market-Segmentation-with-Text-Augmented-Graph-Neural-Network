@@ -1,0 +1,89 @@
+## Modlel configuration for BERTopic
+embeddings_path: "/home/3121346/thesis/graph_neural_network/Exp2_Clustering/EmbeddingPaths.txt"
+# embeddings_path: "/home/3121346/thesis/graph_neural_network/Exp2_Clustering/EmbeddingPathsNew.txt"
+log_dir: "./Exp2_Clustering/logs/"
+out_dir: "./Exp2_Clustering/Results/"
+data_path: "../data_sample"
+edge_list_path: "edge_list.csv"
+id_map_path: "id_map.csv"
+reviews_path: "reviews_filtered.parquet"
+description_path: "descriptions_filtered.parquet"
+save_results: true
+n_top_terms: 15
+posPatterns: ["NOUN", "ADJ", "PROPN"]
+pca_components: 0
+
+##  UMAP config
+dim_reduction:
+  name: none
+  umap_params:
+    n_neighbors: 10 # [5, 10, 15, 20],
+    n_components: 10 # [5, 10, 15]
+    min_dist: 0.05
+    metric: cosine
+    random_state: 42
+  pca_params:
+    n_components: 10
+
+## HDBSCAN config
+clustering:
+  name: kmeans
+  hdbscan_params:
+    min_cluster_size: 10
+    min_samples: null
+    cluster_selection_method: eom
+    # cluster_selection_epsilon: 0.0
+  kmeans_params:
+    n_clusters: 5
+
+## Vectorizer config
+vectorizer:
+  name: count
+  count_params:
+    max_df: 0.80
+    max_features: 2000
+    ngram_range: [1, 2]
+    # max_features: 5000
+    min_df: 0.005
+    stop_words: english
+  tfidf_params:
+    max_df: 0.8
+    max_features: 10000
+    ngram_range: [1, 2]
+    # max_features: 5000
+    min_df: 0.01
+    stop_words: english
+
+## CTIDF config
+ctfidf:
+  name: ctfidf
+  ctfidf_params:
+    reduce_frequent_words: True
+    bm25_weighting: True
+
+## Representation model
+representation:
+  name: pos
+  keybert_params:
+    top_n_words: 10
+    nr_repr_docs: 5
+    nr_samples: 500
+    nr_candidate_words: 1000
+  pos_params:
+    pos_patterns: [
+        [{ "POS": "NOUN" }],
+        [{ "POS": "ADJ" }],
+        # [{ "POS": "PROPN" }],
+        [{ "POS": "ADJ" }, { "POS": "NOUN" }],
+        # [{ "POS": "PROPN" }, { "POS": "PROPN" }],
+        # [{ "POS": "NOUN" }, { "POS": "ADJ" }],
+        # [{ "POS": "NOUN" }, { "POS": "NOUN" }],
+        # [{ "POS": "PROPN" }, { "POS": "NOUN" }],
+        # [{ "POS": "NOUN" }, { "POS": "PROPN" }],
+        # [{ "POS": "VERB" }, { "POS": "NOUN" }],
+        # [{ "POS": "NOUN" }, { "POS": "VERB" }],
+        # [{ "POS": "ADJ" }, { "POS": "NOUN" }, { "POS": "NOUN" }],
+        # [{ "POS": "NOUN" }, { "POS": "NOUN" }, { "POS": "NOUN" }],
+        # [{ "POS": "ADJ" }, { "POS": "ADJ" }, { "POS": "NOUN" }],
+        # [{ "POS": "PROPN" }, { "POS": "PROPN" }, { "POS": "PROPN" }],
+      ]
