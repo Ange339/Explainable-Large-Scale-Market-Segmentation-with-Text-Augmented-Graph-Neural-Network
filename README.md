@@ -1,0 +1,2 @@
+# Explainable-Large-Scale-Market-Segmentation-with-Text-Augmented-Graph-Neural-Network
+Master Thesis: "Explainable Large Scale Market Segmentation with Text-Augmented Graph Neural Network"
